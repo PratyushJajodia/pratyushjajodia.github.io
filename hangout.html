@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en-CA">
+<head>
+  <meta charset="utf-8">
+  <title>Hangout case study, Pratyush Jajodia</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="How Pratyush Jajodia built Hangout, a community platform where tech students share projects, run events and talk to each other.">
+  <meta name="theme-color" content="#f7f6f3">
+  <link rel="canonical" href="https://pratyushjajodia.github.io/hangout.html">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Hangout case study">
+  <meta property="og:description" content="A community platform where tech students share projects, run events and talk to each other.">
+  <meta property="og:url" content="https://pratyushjajodia.github.io/hangout.html">
+  <meta property="og:image" content="https://pratyushjajodia.github.io/pictures/web/hangout-landing.webp">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231f1d1a'/%3E%3Cpath d='M6 11h13M13 21h13' stroke='%23f7f6f3' stroke-width='5'/%3E%3C/svg%3E">
+  <link rel="preload" href="assets/fonts/newsreader.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/geist.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/css/site.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="wrap bar">
+      <a class="wordmark" href="index.html">Pratyush Jajodia</a>
+      <nav class="links" aria-label="Main">
+        <a href="index.html#work">Work</a>
+        <a href="index.html#projects">Projects</a>
+        <a href="index.html#writing">Writing</a>
+        <a href="index.html#background">Background</a>
+        <a href="index.html#outside">Outside work</a>
+        <a href="index.html#contact">Contact</a>
+      </nav>
+      <details class="menu">
+        <summary>Menu</summary>
+        <nav aria-label="Main, small screens">
+          <a href="index.html#work">Work</a>
+          <a href="index.html#projects">Projects</a>
+          <a href="index.html#writing">Writing</a>
+          <a href="index.html#background">Background</a>
+          <a href="index.html#outside">Outside work</a>
+          <a href="index.html#contact">Contact</a>
+        </nav>
+      </details>
+    </div>
+  </header>
+
+  <main id="main">
+    <article class="case wrap">
+      <header class="case-head">
+        <a href="index.html#projects">Back to projects</a>
+        <h1>Hangout</h1>
+        <p class="lede">A community platform where tech students share projects, run events and talk to each other.</p>
+        <div class="actions"><a class="button primary" href="https://hangout.website">Visit hangout.website</a></div>
+      </header>
+
+      <dl class="facts">
+        <div><dt>Role</dt><dd>Full-stack developer</dd></div>
+        <div><dt>Timeline</dt><dd>February to December 2026</dd></div>
+        <div><dt>Stack</dt><dd>Next.js 16, React 19, TypeScript, Tailwind CSS, Firebase, Google Cloud Run</dd></div>
+        <div><dt>Size</dt><dd>About 28,000 lines of code, 26 pages</dd></div>
+      </dl>
+
+      <figure class="case-shot">
+        <img src="pictures/web/hangout-landing.webp" width="1600" height="871" alt="Hangout landing page with the headline A hangout built for tech students above a highlighted weekly spotlight">
+        <figcaption>The landing page at hangout.website</figcaption>
+      </figure>
+
+      <section class="case-section" id="problem">
+        <h2>The problem</h2>
+        <div class="case-body">
+          <p>Student communities run on group chats, forms and spreadsheets. Projects get buried, sign-ups live somewhere else and attendance is tracked by hand.</p>
+          <p>Hangout puts it in one app. It began as DataHub, a tool for a data science club, and I later opened it up to tech students from any society or course.</p>
+        </div>
+      </section>
+
+      <section class="case-section" id="built">
+        <h2>What I built</h2>
+        <div class="case-body">
+          <ul>
+            <li><strong>Events:</strong> RSVPs, a waitlist that fills cancelled seats automatically, and QR check-in that awards points</li>
+            <li><strong>Chat:</strong> a global channel, project discussions and direct messages, which are encrypted in the browser when both sides support it and sent unencrypted otherwise</li>
+            <li><strong>Projects and profiles:</strong> a showcase, a points leaderboard and QR codes for connecting in person</li>
+            <li><strong>News, careers and resources:</strong> tech news, early-career jobs and learning links the community votes on</li>
+            <li><strong>Organizer tools:</strong> six roles, with workspaces for events, finance and marketing</li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="case-section" id="how">
+        <h2>How it works</h2>
+        <div class="case-body">
+          <div class="flow">
+            <p class="flow-from"><strong>Browser</strong> Next.js and React, connected to:</p>
+            <dl>
+              <div><dt>Firebase Auth</dt><dd>Sign-in with email or Google</dd></div>
+              <div><dt>Firestore</dt><dd>Live data, protected by security rules</dd></div>
+              <div><dt>Cloud Run</dt><dd>The Next.js server, behind Firebase Hosting. Runs RSVPs, check-in, superadmin tools, and the news and careers feeds</dd></div>
+            </dl>
+          </div>
+          <p>A push to the main branch deploys through GitHub Actions. Each version must pass a health check before it gets visitors.</p>
+        </div>
+      </section>
+
+      <section class="case-section" id="decisions">
+        <h2>Hard parts</h2>
+        <div class="case-body">
+          <h3>Not trusting the browser</h3>
+          <p>Early versions let the browser update RSVPs and points directly. After a security review, I moved RSVPs and check-in to the server, blocked members from changing their own role or points, and put admin credentials in Google Secret Manager.</p>
+          <h3>Two people, one seat</h3>
+          <p>RSVPs run as database transactions. In a test, four people went for two seats at once: two got in and two were waitlisted.</p>
+          <h3>Keeping it cheap</h3>
+          <p>The server shuts down when nobody is using it. The cost is a few seconds' wait on the first visit after a quiet spell.</p>
+        </div>
+      </section>
+
+      <section class="case-section" id="results">
+        <h2>Results</h2>
+        <div class="case-body">
+          <ul>
+            <li>Live at <a href="https://hangout.website">hangout.website</a> with automated deployment</li>
+            <li>All six database access tests pass, and four of them failed against the old rules</li>
+            <li>Known vulnerabilities in production packages cut from 59 to 17, none critical</li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="case-section" id="learned">
+        <h2>What I learned</h2>
+        <div class="case-body">
+          <p><strong>Hiding a button isn't security.</strong> The server or database has to enforce every permission. Testing what a member can't do found problems that normal use never showed.</p>
+          <p>Next, I'm making encryption mandatory for direct messages and running browser tests before each release.</p>
+          <p class="tech">I used AI coding tools during development, including for the security review and its fixes.</p>
+        </div>
+      </section>
+    </article>
+
+    <section class="section wrap contact" id="contact">
+      <h2>Get in touch</h2>
+      <p class="mail"><a href="mailto:pratyushjajodia23@gmail.com">pratyushjajodia23@gmail.com</a></p>
+      <ul>
+        <li><a href="https://www.linkedin.com/in/pratyushjajodia">LinkedIn</a></li>
+        <li><a href="https://github.com/PratyushJajodia">GitHub</a></li>
+        <li><a href="https://medium.com/@pratyushjajodia23">Medium</a></li>
+      </ul>
+    </section>
+  </main>
+</body>
+</html>
