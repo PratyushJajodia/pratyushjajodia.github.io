@@ -5,16 +5,15 @@
   <title>Pratyush Jajodia, IT support and software developer</title>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Pratyush Jajodia supports technology for the Town of Caledon, administers Microsoft systems and writes software in PowerShell, Python and TypeScript.">
-  <meta name="theme-color" content="#f7f6f3">
+  <meta name="theme-color" content="#eef4f7">
   <link rel="canonical" href="https://pratyushjajodia.github.io/">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Pratyush Jajodia">
   <meta property="og:description" content="Public service IT support, application administration and software.">
   <meta property="og:url" content="https://pratyushjajodia.github.io/">
   <meta property="og:image" content="https://pratyushjajodia.github.io/pictures/web/portrait.webp">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231f1d1a'/%3E%3Cpath d='M6 11h13M13 21h13' stroke='%23f7f6f3' stroke-width='5'/%3E%3C/svg%3E">
-  <link rel="preload" href="assets/fonts/newsreader.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="assets/fonts/geist.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%2312344a'/%3E%3Cpath d='M6 11h13M13 21h13' stroke='%23f2b45a' stroke-width='5'/%3E%3C/svg%3E">
+  <link rel="preload" href="assets/fonts/overpass.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="assets/css/site.css">
 </head>
 <body>
@@ -24,8 +23,8 @@
     <div class="wrap bar">
       <a class="wordmark" href="#top">Pratyush Jajodia</a>
       <nav class="links" aria-label="Main">
-        <a href="#work">Work</a>
         <a href="#projects">Projects</a>
+        <a href="#work">Work</a>
         <a href="#writing">Writing</a>
         <a href="#background">Background</a>
         <a href="#outside">Outside work</a>
@@ -34,8 +33,8 @@
       <details class="menu">
         <summary>Menu</summary>
         <nav aria-label="Main, small screens">
-          <a href="#work">Work</a>
           <a href="#projects">Projects</a>
+          <a href="#work">Work</a>
           <a href="#writing">Writing</a>
           <a href="#background">Background</a>
           <a href="#outside">Outside work</a>
@@ -52,7 +51,7 @@
         <p class="lede">I'm Pratyush, an IT support technician at the Town of Caledon with a computer science degree from York University. I fix problems, automate the repeat ones and explain both in plain language.</p>
         <div class="actions">
           <a class="button primary" href="mailto:pratyushjajodia23@gmail.com">Email me</a>
-          <a class="button" href="#work">See my work</a>
+          <a class="button" href="#projects">See my projects</a>
         </div>
       </div>
       <img class="hero-photo" src="pictures/web/portrait.webp" width="675" height="1200" fetchpriority="high" alt="Pratyush standing at a waterfront railing with a city skyline across the water">
@@ -62,7 +61,7 @@
       <div class="section-head">
         <h2>What I do</h2>
       </div>
-      <div class="project-list ruled">
+      <div class="skills">
         <article>
           <h3>Programming and automation</h3>
           <div><p>I write PowerShell that automates staff onboarding and offboarding, Python tools that clean research data, and web apps in TypeScript.</p></div>
@@ -86,7 +85,119 @@
       </div>
     </section>
 
-    <section class="section wrap" id="work">
+    <section class="section wrap" id="projects">
+      <div class="section-head">
+        <h2>Projects</h2>
+      </div>
+
+      <article class="feature lead" id="hangout">
+        <div class="feature-text">
+          <h3>Hangout</h3>
+          <p>A community platform for 30+ tech students to share projects, run events and chat. It's live at <a href="https://hangout.website">hangout.website</a>.</p>
+          <p>I built event waitlists, QR check-in and access rules for six roles. RSVPs and check-ins run on the server, so seats fill fairly and each check-in counts once.</p>
+          <p class="tech">Next.js, TypeScript, Firebase, Docker, Google Cloud Run</p>
+          <p class="go"><a href="hangout.html" aria-label="Learn more about Hangout">Learn more</a></p>
+        </div>
+        <a class="shot" href="hangout.html" tabindex="-1" aria-hidden="true"><img src="pictures/web/hangout-landing.webp" width="1600" height="871" loading="lazy" alt=""></a>
+      </article>
+
+      <div class="pair">
+      <article class="feature stack" id="toran-north">
+        <div class="feature-text">
+          <h3>Toran North</h3>
+          <p>An online shop for handcrafted Indian door and wall décor, built as a <a href="https://shop.shubhdoor.workers.dev">test site</a> for a small family business.</p>
+          <p>The owner manages products, stock, photos and orders without a developer. Payments go through Stripe in test mode, and 60 end-to-end tests cover buying, refunds and the admin area.</p>
+          <p class="tech">Next.js, TypeScript, PostgreSQL, Stripe, Cloudflare Workers, Playwright</p>
+          <p class="go"><a href="toran-north.html" aria-label="Learn more about Toran North">Learn more</a></p>
+        </div>
+        <a class="shot" href="toran-north.html" tabindex="-1" aria-hidden="true"><img src="pictures/web/toran-north.webp" width="1600" height="871" loading="lazy" alt=""></a>
+      </article>
+
+      <article class="feature stack" id="rimlight">
+        <div class="feature-text">
+          <h3>Rimlight</h3>
+          <p>A Windows app that turns the whole screen into part of the song, with light, cover art and lyrics that move with the music.</p>
+          <p>It shows each word as it's sung and works with players such as Spotify, VLC or a browser. No audio is recorded, and 213 automated tests cover timing, lyrics and settings.</p>
+          <p class="tech">JavaScript, Electron, Node.js, PowerShell, C#, WebGL</p>
+          <p class="go"><a href="rimlight.html" aria-label="Learn more about Rimlight">Learn more</a></p>
+        </div>
+        <a class="shot" href="rimlight.html" tabindex="-1" aria-hidden="true"><img src="pictures/web/rimlight-scene.webp" width="1600" height="900" loading="lazy" alt=""></a>
+      </article>
+      </div>
+
+      <article class="feature panel" id="elan">
+        <div class="feature-text">
+          <h3>ELAN overlap processor</h3>
+          <p>When two people talk at once, their transcript segments collide and the file needs fixing by hand. This tool finds each overlap, moves both speakers' overlapping parts to crosstalk tiers and leaves a small gap so no two segments touch.</p>
+          <p class="tech">Python, pandas, NumPy</p>
+          <p class="go"><a href="https://github.com/PratyushJajodia/ELAN_Research">Code on GitHub</a></p>
+        </div>
+        <figure class="elan" id="elan-demo">
+          <div class="elan-control" hidden>
+            <label for="elan-shift">Drag to move speaker B</label>
+            <input id="elan-shift" type="range" min="0" max="57" value="31">
+          </div>
+          <div class="elan-block" role="img" aria-label="Before: speaker A and speaker B each have one tier, and their segments overlap">
+            <p class="elan-title">Before</p>
+            <div class="row"><span>Speaker A</span><div data-tier="a"><i style="--a:0;--b:42"></i><i style="--a:68;--b:100"></i></div></div>
+            <div class="row"><span>Speaker B</span><div data-tier="b"><i style="--a:31;--b:74"></i></div></div>
+            <div class="clashes" data-tier="clash"><i style="--a:31;--b:42"></i><i style="--a:68;--b:74"></i></div>
+          </div>
+          <div class="elan-block" role="img" aria-label="After: each speaker's overlapping part sits on that speaker's crosstalk tier, and the main tiers no longer collide">
+            <p class="elan-title">After</p>
+            <div class="row"><span>Speaker A</span><div data-tier="a-main"><i style="--a:0;--b:30"></i><i style="--a:75;--b:100"></i></div></div>
+            <div class="row"><span>A crosstalk</span><div class="x" data-tier="a-cross"><i style="--a:31;--b:42"></i><i style="--a:68;--b:74"></i></div></div>
+            <div class="row"><span>Speaker B</span><div data-tier="b-main"><i style="--a:43;--b:67"></i></div></div>
+            <div class="row"><span>B crosstalk</span><div class="x" data-tier="b-cross"><i style="--a:31;--b:42"></i><i style="--a:68;--b:74"></i></div></div>
+          </div>
+          <figcaption>A simplified example, not real research data. Gaps are drawn wider than the tool's 10 ms default.</figcaption>
+        </figure>
+      </article>
+
+      <h3 class="more-title">More projects</h3>
+      <div class="project-list ruled">
+        <article id="christmas-fight">
+          <h3>The Fight Before Christmas</h3>
+          <div>
+            <p>A 3D fighting game for up to 8 players. Open it on a computer, scan the code, and your phone becomes the controller. It also works with just a keyboard.</p>
+            <p>I adapted <a href="https://github.com/kjagsadvisors/keeran.ai/tree/main/family-video-game">Keeran Jagadesan's open source game</a>, which only ran on one computer and its Wi-Fi, into an online service. Mobile devices join by QR code, and each session is a private room with its own access key. Live data flows between the phones and the screen over WebSockets.</p>
+            <p>Automated tests check access control, reconnecting after a dropped connection, and capacity limits. I also documented the system and its deployment steps.</p>
+            <p class="tech">JavaScript, Node.js, three.js, WebSockets, Cloudflare Workers, Durable Objects, Playwright</p>
+            <p class="go"><a href="https://fight-before-christmas.shubhdoor.workers.dev">Play the game</a> <a href="https://github.com/PratyushJajodia/fight-before-christmas">Code on GitHub</a></p>
+          </div>
+          <a class="shot" href="https://fight-before-christmas.shubhdoor.workers.dev" tabindex="-1" aria-hidden="true"><img src="pictures/web/christmas-fight.webp" width="1280" height="720" loading="lazy" alt=""></a>
+        </article>
+        <article id="wattwheels">
+          <h3>WattWheels</h3>
+          <div>
+            <p>An online store for electric cars, built as a York course project. Shoppers can search the catalogue, order a car, leave a review and work out loan payments.</p>
+            <p>The server checks stock before each order, takes sold cars out of inventory and puts them back if the order is cancelled.</p>
+            <p class="tech">React, Node.js, Express, SQLite</p>
+            <p class="go"><a href="wattwheels.html" aria-label="Learn more about WattWheels">Learn more</a> <a href="https://wattwheels.onrender.com/products">Open the store</a></p>
+          </div>
+          <a class="shot" href="wattwheels.html" tabindex="-1" aria-hidden="true"><img src="pictures/web/wattwheels-catalogue.webp" width="1600" height="871" loading="lazy" alt=""></a>
+        </article>
+        <article>
+          <h3>AI coding agent</h3>
+          <div>
+            <p>An agent that edits files, searches code and runs shell commands. It connects to MCP servers, asks for approval based on how risky a command is and blocks dangerous ones.</p>
+            <p class="tech">Python, asyncio, Anthropic API, MCP</p>
+          </div>
+        </article>
+        <article>
+          <h3>LifeTrack</h3>
+          <div>
+            <p>A habit tracker that records your current and longest streaks for each daily goal.</p>
+            <p class="tech">Python, Django</p>
+            <p class="go"><a href="https://start-your-streak.vercel.app">Open the app</a> <a href="https://github.com/PratyushJajodia/StartYourStreak">Code on GitHub</a></p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="work" id="work">
+      <div class="band">
+      <div class="wrap">
       <div class="section-head">
         <h2>Work</h2>
         <p>Most of these overlapped with each other and with my degree. Pick a bar to jump to that role.</p>
@@ -107,8 +218,10 @@
         </ol>
         <p class="key"><span class="swatch now"></span>Current <span class="swatch"></span>Past</p>
       </div>
+      </div>
+      </div>
 
-      <div class="roles">
+      <div class="roles wrap">
         <article class="role" id="role-caledon-it">
           <div class="when">June 2026 to present</div>
           <div class="what">
@@ -179,115 +292,6 @@
             <h3>Exam Invigilator</h3>
             <p class="org">York University</p>
             <p>I helped run exams across campus, checking seating plans, coordinating accommodations and keeping students informed when schedules moved. Before that I worked the sales floor at Canadian Tire.</p>
-          </div>
-        </article>
-      </div>
-    </section>
-
-    <section class="section wrap" id="projects">
-      <div class="section-head">
-        <h2>Projects</h2>
-      </div>
-
-      <article class="feature" id="elan">
-        <div class="feature-text">
-          <h3>ELAN overlap processor</h3>
-          <p>When two people talk at once, their transcript segments collide and the file needs fixing by hand. This tool finds each overlap, moves both speakers' overlapping parts to crosstalk tiers and leaves a small gap so no two segments touch.</p>
-          <p class="tech">Python, pandas, NumPy</p>
-          <p><a href="https://github.com/PratyushJajodia/ELAN_Research">Code on GitHub</a></p>
-        </div>
-        <figure class="elan" id="elan-demo">
-          <div class="elan-control" hidden>
-            <label for="elan-shift">Drag to move speaker B</label>
-            <input id="elan-shift" type="range" min="0" max="57" value="31">
-          </div>
-          <div class="elan-block" role="img" aria-label="Before: speaker A and speaker B each have one tier, and their segments overlap">
-            <p class="elan-title">Before</p>
-            <div class="row"><span>Speaker A</span><div data-tier="a"><i style="--a:0;--b:42"></i><i style="--a:68;--b:100"></i></div></div>
-            <div class="row"><span>Speaker B</span><div data-tier="b"><i style="--a:31;--b:74"></i></div></div>
-            <div class="clashes" data-tier="clash"><i style="--a:31;--b:42"></i><i style="--a:68;--b:74"></i></div>
-          </div>
-          <div class="elan-block" role="img" aria-label="After: each speaker's overlapping part sits on that speaker's crosstalk tier, and the main tiers no longer collide">
-            <p class="elan-title">After</p>
-            <div class="row"><span>Speaker A</span><div data-tier="a-main"><i style="--a:0;--b:30"></i><i style="--a:75;--b:100"></i></div></div>
-            <div class="row"><span>A crosstalk</span><div class="x" data-tier="a-cross"><i style="--a:31;--b:42"></i><i style="--a:68;--b:74"></i></div></div>
-            <div class="row"><span>Speaker B</span><div data-tier="b-main"><i style="--a:43;--b:67"></i></div></div>
-            <div class="row"><span>B crosstalk</span><div class="x" data-tier="b-cross"><i style="--a:31;--b:42"></i><i style="--a:68;--b:74"></i></div></div>
-          </div>
-          <figcaption>A simplified example, not real research data. Gaps are drawn wider than the tool's 10 ms default.</figcaption>
-        </figure>
-      </article>
-
-      <article class="feature" id="hangout">
-        <div class="feature-text">
-          <h3>Hangout</h3>
-          <p>A community platform for 30+ tech students to share projects, run events and chat. It's live at <a href="https://hangout.website">hangout.website</a>.</p>
-          <p>I built event waitlists, QR check-in and access rules for six roles. RSVPs and check-ins run on the server, so seats fill fairly and each check-in counts once.</p>
-          <p class="tech">Next.js, TypeScript, Firebase, Docker, Google Cloud Run</p>
-          <p><a href="hangout.html" aria-label="Learn more about Hangout">Learn more</a></p>
-        </div>
-        <a class="shot" href="hangout.html" tabindex="-1" aria-hidden="true"><img src="pictures/web/hangout-landing.webp" width="1600" height="871" loading="lazy" alt=""></a>
-      </article>
-
-      <article class="feature" id="toran-north">
-        <div class="feature-text">
-          <h3>Toran North</h3>
-          <p>An online shop for handcrafted Indian door and wall décor, built as a <a href="https://shop.shubhdoor.workers.dev">test site</a> for a small family business.</p>
-          <p>The owner manages products, stock, photos and orders without a developer. Payments go through Stripe in test mode, and 60 end-to-end tests cover buying, refunds and the admin area.</p>
-          <p class="tech">Next.js, TypeScript, PostgreSQL, Stripe, Cloudflare Workers, Playwright</p>
-          <p><a href="toran-north.html" aria-label="Learn more about Toran North">Learn more</a></p>
-        </div>
-        <a class="shot" href="toran-north.html" tabindex="-1" aria-hidden="true"><img src="pictures/web/toran-north.webp" width="1600" height="871" loading="lazy" alt=""></a>
-      </article>
-
-      <article class="feature" id="rimlight">
-        <div class="feature-text">
-          <h3>Rimlight</h3>
-          <p>A Windows app that turns the whole screen into part of the song, with light, cover art and lyrics that move with the music.</p>
-          <p>It shows each word as it's sung and works with players such as Spotify, VLC or a browser. No audio is recorded, and 213 automated tests cover timing, lyrics and settings.</p>
-          <p class="tech">JavaScript, Electron, Node.js, PowerShell, C#, WebGL</p>
-          <p><a href="rimlight.html" aria-label="Learn more about Rimlight">Learn more</a></p>
-        </div>
-        <a class="shot" href="rimlight.html" tabindex="-1" aria-hidden="true"><img src="pictures/web/rimlight-scene.webp" width="1600" height="900" loading="lazy" alt=""></a>
-      </article>
-
-      <article class="feature" id="christmas-fight">
-        <div class="feature-text">
-          <h3>The Fight Before Christmas</h3>
-          <p>A 3D fighting game for up to 8 players. Open it on a computer, scan the code, and your phone becomes the controller. It also works with just a keyboard.</p>
-          <p>I adapted <a href="https://github.com/kjagsadvisors/keeran.ai/tree/main/family-video-game">Keeran Jagadesan's open source game</a>, which only ran on one computer and its Wi-Fi, into an online service. Mobile devices join by QR code, and each session is a private room with its own access key. Live data flows between the phones and the screen over WebSockets.</p>
-          <p>Automated tests check access control, reconnecting after a dropped connection, and capacity limits. I also documented the system and its deployment steps.</p>
-          <p class="tech">JavaScript, Node.js, three.js, WebSockets, Cloudflare Workers, Durable Objects, Playwright</p>
-          <p><a href="https://fight-before-christmas.shubhdoor.workers.dev">Play the game</a> <a href="https://github.com/PratyushJajodia/fight-before-christmas">Code on GitHub</a></p>
-        </div>
-        <a class="shot" href="https://fight-before-christmas.shubhdoor.workers.dev" tabindex="-1" aria-hidden="true"><img src="pictures/web/christmas-fight.webp" width="1280" height="720" loading="lazy" alt=""></a>
-      </article>
-
-      <article class="feature" id="wattwheels">
-        <div class="feature-text">
-          <h3>WattWheels</h3>
-          <p>An online store for electric cars, built as a York course project. Shoppers can search the catalogue, order a car, leave a review and work out loan payments.</p>
-          <p>The server checks stock before each order, takes sold cars out of inventory and puts them back if the order is cancelled.</p>
-          <p class="tech">React, Node.js, Express, SQLite</p>
-          <p><a href="wattwheels.html" aria-label="Learn more about WattWheels">Learn more</a> <a href="https://wattwheels.onrender.com/products">Open the store</a></p>
-        </div>
-        <a class="shot" href="wattwheels.html" tabindex="-1" aria-hidden="true"><img src="pictures/web/wattwheels-catalogue.webp" width="1600" height="871" loading="lazy" alt=""></a>
-      </article>
-
-      <div class="project-list">
-        <article>
-          <h3>AI coding agent</h3>
-          <div>
-            <p>An agent that edits files, searches code and runs shell commands. It connects to MCP servers, asks for approval based on how risky a command is and blocks dangerous ones.</p>
-            <p class="tech">Python, asyncio, Anthropic API, MCP</p>
-          </div>
-        </article>
-        <article>
-          <h3>LifeTrack</h3>
-          <div>
-            <p>A habit tracker that records your current and longest streaks for each daily goal.</p>
-            <p class="tech">Python, Django</p>
-            <p><a href="https://start-your-streak.vercel.app">Open the app</a> <a href="https://github.com/PratyushJajodia/StartYourStreak">Code on GitHub</a></p>
           </div>
         </article>
       </div>
