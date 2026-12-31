@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en-CA">
+<head>
+  <meta charset="utf-8">
+  <title>Toran North case study, Pratyush Jajodia</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="How Pratyush Jajodia built Toran North, an online shop for handcrafted Indian décor that its owner can run without a developer.">
+  <meta name="theme-color" content="#f7f6f3">
+  <link rel="canonical" href="https://pratyushjajodia.github.io/toran-north.html">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Toran North case study">
+  <meta property="og:description" content="An online shop for handcrafted Indian door and wall décor, with an admin area the owner can run without a developer.">
+  <meta property="og:url" content="https://pratyushjajodia.github.io/toran-north.html">
+  <meta property="og:image" content="https://pratyushjajodia.github.io/pictures/web/toran-north.webp">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231f1d1a'/%3E%3Cpath d='M6 11h13M13 21h13' stroke='%23f7f6f3' stroke-width='5'/%3E%3C/svg%3E">
+  <link rel="preload" href="assets/fonts/newsreader.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/geist.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/css/site.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="wrap bar">
+      <a class="wordmark" href="index.html">Pratyush Jajodia</a>
+      <nav class="links" aria-label="Main">
+        <a href="index.html#work">Work</a>
+        <a href="index.html#projects">Projects</a>
+        <a href="index.html#writing">Writing</a>
+        <a href="index.html#background">Background</a>
+        <a href="index.html#outside">Outside work</a>
+        <a href="index.html#contact">Contact</a>
+      </nav>
+      <details class="menu">
+        <summary>Menu</summary>
+        <nav aria-label="Main, small screens">
+          <a href="index.html#work">Work</a>
+          <a href="index.html#projects">Projects</a>
+          <a href="index.html#writing">Writing</a>
+          <a href="index.html#background">Background</a>
+          <a href="index.html#outside">Outside work</a>
+          <a href="index.html#contact">Contact</a>
+        </nav>
+      </details>
+    </div>
+  </header>
+
+  <main id="main">
+    <article class="case wrap">
+      <header class="case-head">
+        <a href="index.html#projects">Back to projects</a>
+        <h1>Toran North</h1>
+        <p class="lede">An online shop for handcrafted Indian door and wall décor, with an admin area the owner can run without a developer.</p>
+        <div class="actions"><a class="button primary" href="https://shop.shubhdoor.workers.dev">Visit the shop</a></div>
+      </header>
+
+      <dl class="facts">
+        <div><dt>Role</dt><dd>Solo project</dd></div>
+        <div><dt>Timeline</dt><dd>October 2026</dd></div>
+        <div><dt>Stack</dt><dd>Next.js, React, TypeScript, Tailwind CSS, PostgreSQL with Prisma, Stripe, Cloudflare Workers, Playwright</dd></div>
+        <div><dt>Size</dt><dd>About 10,600 lines of code including tests, 17 pages, 60 end-to-end tests</dd></div>
+      </dl>
+
+      <figure class="case-shot">
+        <img src="pictures/web/toran-north.webp" width="1600" height="871" alt="Toran North home page with the headline Shubh at the door, Labh in the home beside photos of beaded door hangings">
+        <figcaption>The home page. This is a test site: checkout runs in Stripe's test mode, so no real payments are taken.</figcaption>
+      </figure>
+
+      <section class="case-section" id="problem">
+        <h2>The problem</h2>
+        <div class="case-body">
+          <p>A marketplace takes a fee on each sale and controls how a small seller's shop looks. A site of their own solves that, but only if they can run it themselves. If changing a price means calling a developer, the site soon goes out of date.</p>
+          <p>I built Toran North as a test site for a small family business, to get attention for its products.</p>
+        </div>
+      </section>
+
+      <section class="case-section" id="built">
+        <h2>What I built</h2>
+        <div class="case-body">
+          <ul>
+            <li><strong>A shop built around festivals:</strong> 41 products to browse by type or occasion, such as Diwali or a wedding, with a banner for each festival's "order by" date. The look started from a template, which I adapted</li>
+            <li><strong>Guest checkout:</strong> buyers pay on Stripe's own page, so card details never reach the shop's server. The server works out every price from the database and never trusts one sent by the browser</li>
+            <li><strong>An admin area:</strong> the owner can add products, change stock in the list, upload several photos at once from a phone, search orders and add tracking</li>
+            <li><strong>Emails and invoices:</strong> a confirmation with a printable invoice, then another email when the order ships. Each one is saved before it is sent, so a failed email can be retried</li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="case-section" id="how">
+        <h2>How it works</h2>
+        <div class="case-body">
+          <div class="flow">
+            <p class="flow-from"><strong>Next.js on Cloudflare Workers</strong> serves shoppers and the owner, connected to:</p>
+            <dl>
+              <div><dt>PostgreSQL</dt><dd>Products, baskets, orders and emails</dd></div>
+              <div><dt>Cloudflare R2</dt><dd>Photos uploaded by the owner</dd></div>
+              <div><dt>Stripe</dt><dd>The payment page</dd></div>
+              <div><dt>Resend</dt><dd>Order emails</dd></div>
+            </dl>
+          </div>
+          <p>Every pull request runs code checks, a build and the end-to-end tests. Merging to the main branch updates the database and deploys the site.</p>
+        </div>
+      </section>
+
+      <section class="case-section" id="decisions">
+        <h2>Hard parts</h2>
+        <div class="case-body">
+          <h3>Making it easy for the owner</h3>
+          <p>At first the catalogue lived in a code file, so only a developer could change it. I replaced that with screens that save straight to the database. On the live site, stock changes then looked as if they hadn't saved, because the database connection was reusing answers up to a minute old. I turned that caching off. The site asks the database more often, but the owner sees each change on the next page load.</p>
+          <h3>Payments that didn't confirm</h3>
+          <p>In testing, some paid orders stayed on "Confirming payment…" because the shop was rejecting Stripe's messages. I added a backup: the confirmation page asks Stripe directly, and a daily job checks any that were missed. Two routes can now confirm the same order, so I made sure a payment is recorded only once.</p>
+          <h3>Moving to Cloudflare</h3>
+          <p>I first prepared the shop for Vercel, then moved it. I kept PostgreSQL instead of Cloudflare's own database, because recording a payment relies on several changes succeeding or failing together. The trade-off was extra setup, so an automated test now checks the Cloudflare version on every pull request.</p>
+        </div>
+      </section>
+
+      <section class="case-section" id="results">
+        <h2>Results</h2>
+        <div class="case-body">
+          <ul>
+            <li>Online with 41 products, and test purchases work from start to finish</li>
+            <li>All 60 end-to-end tests passed in the latest automated run, in October 2026. They cover buying, refunds, the admin area and phone layout, and include accessibility scans</li>
+            <li>It is a test site, so there are no sales figures to report</li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="case-section" id="learned">
+        <h2>What I learned</h2>
+        <div class="case-body">
+          <p><strong>Test the live site as well as your own computer.</strong> The stock problem came from the live database connection, so local tests couldn't show it. Payments taught me not to rely on one message for something important.</p>
+          <p>Next, I plan to reserve stock during checkout, connect a proper domain so order emails can reach any buyer, and switch Stripe to real payments when the business is ready.</p>
+          <p class="tech">I built this project with help from Claude Code, an AI coding assistant, which is credited as co-author in the project's commit history.</p>
+        </div>
+      </section>
+    </article>
+
+    <section class="section wrap contact" id="contact">
+      <h2>Get in touch</h2>
+      <p class="mail"><a href="mailto:pratyushjajodia23@gmail.com">pratyushjajodia23@gmail.com</a></p>
+      <ul>
+        <li><a href="https://www.linkedin.com/in/pratyushjajodia">LinkedIn</a></li>
+        <li><a href="https://github.com/PratyushJajodia">GitHub</a></li>
+        <li><a href="https://medium.com/@pratyushjajodia23">Medium</a></li>
+      </ul>
+    </section>
+  </main>
+</body>
+</html>
