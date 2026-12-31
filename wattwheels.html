@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en-CA">
+<head>
+  <meta charset="utf-8">
+  <title>WattWheels case study, Pratyush Jajodia</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="How WattWheels works: an online store for electric cars built with React, Express and SQLite as York University coursework.">
+  <meta name="theme-color" content="#f7f6f3">
+  <link rel="canonical" href="https://pratyushjajodia.github.io/wattwheels.html">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="WattWheels case study">
+  <meta property="og:description" content="An online store for electric cars, from the catalogue to the checkout.">
+  <meta property="og:url" content="https://pratyushjajodia.github.io/wattwheels.html">
+  <meta property="og:image" content="https://pratyushjajodia.github.io/pictures/web/wattwheels-catalogue.webp">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231f1d1a'/%3E%3Cpath d='M6 11h13M13 21h13' stroke='%23f7f6f3' stroke-width='5'/%3E%3C/svg%3E">
+  <link rel="preload" href="assets/fonts/newsreader.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/geist.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/css/site.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="wrap bar">
+      <a class="wordmark" href="index.html">Pratyush Jajodia</a>
+      <nav class="links" aria-label="Main">
+        <a href="index.html#work">Work</a>
+        <a href="index.html#projects">Projects</a>
+        <a href="index.html#writing">Writing</a>
+        <a href="index.html#background">Background</a>
+        <a href="index.html#outside">Outside work</a>
+        <a href="index.html#contact">Contact</a>
+      </nav>
+      <details class="menu">
+        <summary>Menu</summary>
+        <nav aria-label="Main, small screens">
+          <a href="index.html#work">Work</a>
+          <a href="index.html#projects">Projects</a>
+          <a href="index.html#writing">Writing</a>
+          <a href="index.html#background">Background</a>
+          <a href="index.html#outside">Outside work</a>
+          <a href="index.html#contact">Contact</a>
+        </nav>
+      </details>
+    </div>
+  </header>
+
+  <main id="main">
+    <article class="case wrap">
+      <header class="case-head">
+        <a href="index.html#projects">Back to projects</a>
+        <h1>WattWheels</h1>
+        <p class="lede">An online store for electric cars, from the catalogue to the checkout.</p>
+        <div class="actions"><a class="button primary" href="https://github.com/PratyushJajodia/WattWheels-E-Commerce-Project">Code on GitHub</a></div>
+      </header>
+
+      <dl class="facts">
+        <div><dt>Type</dt><dd>York University coursework, EECS 4413</dd></div>
+        <div><dt>Stack</dt><dd>React 18, Node.js, Express, SQLite</dd></div>
+        <div><dt>Size</dt><dd>About 15,000 lines of code, 13 pages</dd></div>
+        <div><dt>Status</dt><dd>Runs locally, code is public</dd></div>
+      </dl>
+
+      <figure class="case-shot">
+        <img src="pictures/web/wattwheels-catalogue.webp" width="1600" height="871" alt="WattWheels catalogue with search and filters above photos of electric cars">
+        <figcaption>The catalogue, with search, filters and sorting</figcaption>
+      </figure>
+
+      <section class="case-section" id="problem">
+        <h2>The brief</h2>
+        <div class="case-body">
+          <p>Build a complete online store, from the database to the checkout. WattWheels sells electric cars, so it also has to help people compare prices and plan payments on a big purchase.</p>
+        </div>
+      </section>
+
+      <section class="case-section" id="built">
+        <h2>What it does</h2>
+        <div class="case-body">
+          <ul>
+            <li><strong>Catalogue:</strong> ten cars with search, filters by type and price, and sorting</li>
+            <li><strong>Cart and checkout:</strong> a cart saved to each account, order history and cancellation for pending orders</li>
+            <li><strong>Loan calculator:</strong> monthly payment and total interest from the price, deposit, rate and term</li>
+            <li><strong>Reviews:</strong> star ratings and comments, limited to one per person for each car</li>
+            <li><strong>Admin dashboard:</strong> users, orders and products in one place, with editing for prices and stock</li>
+            <li><strong>Chat helper:</strong> scripted answers about prices, range, charging and delivery</li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="case-section" id="how">
+        <h2>How it works</h2>
+        <div class="case-body">
+          <div class="flow">
+            <p class="flow-from"><strong>Browser</strong> A React app that calls an Express API:</p>
+            <dl>
+              <div><dt>Routes</dt><dd>Users, products, cart, orders, reviews and chat</dd></div>
+              <div><dt>Controllers</dt><dd>Check the input and apply the store's rules</dd></div>
+              <div><dt>Data layer</dt><dd>Keeps the SQL in one place, apart from the rules</dd></div>
+              <div><dt>SQLite</dt><dd>Seven linked tables, from users to order items</dd></div>
+            </dl>
+          </div>
+          <p>Passwords are hashed with bcrypt, and signed tokens keep people logged in for 24 hours.</p>
+        </div>
+      </section>
+
+      <section class="case-section" id="decisions">
+        <h2>Hard parts</h2>
+        <div class="case-body">
+          <h3>Keeping stock right</h3>
+          <p>Stock is checked when a car goes in the cart and again at checkout. In a test, ordering two cars took stock from 8 to 6, and cancelling brought it back to 8.</p>
+          <h3>Keeping orders private</h3>
+          <p>A login alone isn't enough to open an order. The server also checks who owns it, so another customer who tries gets refused.</p>
+          <h3>One review each</h3>
+          <p>The database itself blocks a second review of the same car by the same person, whatever the page allows.</p>
+        </div>
+      </section>
+
+      <section class="case-section" id="next">
+        <h2>What I'd improve</h2>
+        <div class="case-body">
+          <ul>
+            <li>Run checkout as a single database transaction, because two people ordering the last car at the same moment can both get it</li>
+            <li>Connect a real payment provider, since checkout only simulates payment</li>
+            <li>Turn the 20 Postman requests into tests that run on every change</li>
+          </ul>
+        </div>
+      </section>
+    </article>
+
+    <section class="section wrap contact" id="contact">
+      <h2>Get in touch</h2>
+      <p class="mail"><a href="mailto:pratyushjajodia23@gmail.com">pratyushjajodia23@gmail.com</a></p>
+      <ul>
+        <li><a href="https://www.linkedin.com/in/pratyushjajodia">LinkedIn</a></li>
+        <li><a href="https://github.com/PratyushJajodia">GitHub</a></li>
+        <li><a href="https://medium.com/@pratyushjajodia23">Medium</a></li>
+      </ul>
+    </section>
+  </main>
+</body>
+</html>

@@ -120,11 +120,11 @@ figcaption { margin-top: 8px; }
 .project-list article > div { max-width: 42rem; }
 .project-list.ruled { margin-top: 0; border-top: 1px solid var(--line); }
 .project-list p + p { margin-top: 8px; }
-.project-list a + a { margin-left: 20px; }
+.project-list a + a, .feature-text a + a { margin-left: 20px; }
 
 .feature + .feature { margin-top: 24px; }
 .shot { display: block; align-self: center; }
-.shot img, .case-shot img { width: 100%; border-radius: 8px; }
+.shot img, .case-shot img { width: 100%; border: 1px solid var(--line); border-radius: 8px; }
 
 /* Case study */
 .case { padding-block: 48px 0; }
