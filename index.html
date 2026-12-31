@@ -14,7 +14,7 @@
   <meta property="og:image" content="https://pratyushjajodia.github.io/pictures/web/portrait.webp">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%2312344a'/%3E%3Cpath d='M6 11h13M13 21h13' stroke='%23f2b45a' stroke-width='5'/%3E%3C/svg%3E">
   <link rel="preload" href="assets/fonts/overpass.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="assets/css/site.css">
+  <link rel="stylesheet" href="assets/css/site.css?v=c35283e3">
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -260,22 +260,10 @@
         </figure>
       </article>
 
-      <h3 class="more-title">More projects</h3>
-      <div class="project-list ruled">
-        <article id="christmas-fight">
-          <h3>The Fight Before Christmas</h3>
-          <div>
-            <p>A 3D fighting game for up to 8 players. Open it on a computer, scan the code, and your phone becomes the controller. It also works with just a keyboard.</p>
-            <p>I adapted <a href="https://github.com/kjagsadvisors/keeran.ai/tree/main/family-video-game">Keeran Jagadesan's open source game</a>, which only ran on one computer and its Wi-Fi, into an online service. Mobile devices join by QR code, and each session is a private room with its own access key. Live data flows between the phones and the screen over WebSockets.</p>
-            <p>Automated tests check access control, reconnecting after a dropped connection, and capacity limits. I also documented the system and its deployment steps.</p>
-            <p class="tech">JavaScript, Node.js, three.js, WebSockets, Cloudflare Workers, Durable Objects, Playwright</p>
-            <p class="go"><a href="https://fight-before-christmas.shubhdoor.workers.dev">Play the game</a> <a href="https://github.com/PratyushJajodia/fight-before-christmas">Code on GitHub</a></p>
-          </div>
-          <a class="shot" href="https://fight-before-christmas.shubhdoor.workers.dev" tabindex="-1" aria-hidden="true"><img src="pictures/web/christmas-fight.webp" width="1280" height="720" loading="lazy" alt=""></a>
-        </article>
-        <article id="wattwheels">
-          <h3>WattWheels</h3>
-          <div>
+      <div class="trio">
+        <article class="feature stack" id="wattwheels">
+          <div class="feature-text">
+            <h3>WattWheels</h3>
             <p>An online store for electric cars, built as a York course project. Shoppers can search the catalogue, order a car, leave a review and work out loan payments.</p>
             <p>The server checks stock before each order, takes sold cars out of inventory and puts them back if the order is cancelled.</p>
             <p class="tech">React, Node.js, Express, SQLite</p>
@@ -283,20 +271,24 @@
           </div>
           <a class="shot" href="wattwheels.html" tabindex="-1" aria-hidden="true"><img src="pictures/web/wattwheels-catalogue.webp" width="1600" height="871" loading="lazy" alt=""></a>
         </article>
-        <article>
-          <h3>AI coding agent</h3>
-          <div>
-            <p>An agent that edits files, searches code and runs shell commands. It connects to MCP servers, asks for approval based on how risky a command is and blocks dangerous ones.</p>
-            <p class="tech">Python, asyncio, Anthropic API, MCP</p>
+        <article class="feature stack" id="christmas-fight">
+          <div class="feature-text">
+            <h3>The Fight Before Christmas</h3>
+            <p>A 3D fighting game for up to 8 players, with phones as the controllers.</p>
+            <p>I adapted <a href="https://github.com/kjagsadvisors/keeran.ai/tree/main/family-video-game">Keeran Jagadesan's open source game</a>, which only ran on one computer and its Wi-Fi, into an online service with private rooms that phones join by QR code.</p>
+            <p class="tech">JavaScript, Node.js, three.js, WebSockets, Cloudflare Workers</p>
+            <p class="go"><a href="https://fight-before-christmas.shubhdoor.workers.dev">Play the game</a> <a href="https://github.com/PratyushJajodia/fight-before-christmas">Code on GitHub</a></p>
           </div>
+          <a class="shot" href="https://fight-before-christmas.shubhdoor.workers.dev" tabindex="-1" aria-hidden="true"><img src="pictures/web/christmas-fight.webp" width="1280" height="720" loading="lazy" alt=""></a>
         </article>
-        <article>
-          <h3>LifeTrack</h3>
-          <div>
+        <article class="feature stack" id="lifetrack">
+          <div class="feature-text">
+            <h3>LifeTrack</h3>
             <p>A habit tracker that records your current and longest streaks for each daily goal.</p>
             <p class="tech">Python, Django</p>
             <p class="go"><a href="https://start-your-streak.vercel.app">Open the app</a> <a href="https://github.com/PratyushJajodia/StartYourStreak">Code on GitHub</a></p>
           </div>
+          <a class="shot" href="https://start-your-streak.vercel.app" tabindex="-1" aria-hidden="true"><img src="pictures/web/lifetrack.webp" width="1280" height="720" loading="lazy" alt=""></a>
         </article>
       </div>
     </section>
@@ -399,6 +391,6 @@
     </div>
   </dialog>
 
-  <script src="assets/js/site.js" defer></script>
+  <script src="assets/js/site.js?v=de256535" defer></script>
 </body>
 </html>
