@@ -124,7 +124,7 @@ figcaption { margin-top: 8px; }
 
 .feature + .feature { margin-top: 24px; }
 .shot { display: block; align-self: center; }
-.shot img, .case-shot img { width: 100%; border: 1px solid var(--line); border-radius: 8px; }
+.shot img, .case-shot img, .case-body figure img { width: 100%; border: 1px solid var(--line); border-radius: 8px; }
 
 /* Case study */
 .case { padding-block: 48px 0; }
@@ -137,6 +137,7 @@ figcaption { margin-top: 8px; }
 .case-section h2 { font-size: 30px; line-height: 1.2; }
 .case-body { max-width: 42rem; }
 .case-body > * + * { margin-top: 16px; }
+.case-body > * + figure { margin-top: 24px; }
 .case-body > * + h3 { margin-top: 32px; }
 .case-body h3 + p { margin-top: 8px; }
 .case-body ul { padding-left: 20px; list-style: disc; }

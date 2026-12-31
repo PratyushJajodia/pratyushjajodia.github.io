@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en-CA">
+<head>
+  <meta charset="utf-8">
+  <title>Rimlight case study, Pratyush Jajodia</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="How Pratyush Jajodia built Rimlight, a Windows app with light, cover art and word-by-word lyrics that move with the music.">
+  <meta name="theme-color" content="#f7f6f3">
+  <link rel="canonical" href="https://pratyushjajodia.github.io/rimlight.html">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Rimlight case study">
+  <meta property="og:description" content="A Windows app that turns your screen into part of the song, with light, cover art and lyrics that move with the music.">
+  <meta property="og:url" content="https://pratyushjajodia.github.io/rimlight.html">
+  <meta property="og:image" content="https://pratyushjajodia.github.io/pictures/web/rimlight-scene.webp">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231f1d1a'/%3E%3Cpath d='M6 11h13M13 21h13' stroke='%23f7f6f3' stroke-width='5'/%3E%3C/svg%3E">
+  <link rel="preload" href="assets/fonts/newsreader.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/geist.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/css/site.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="wrap bar">
+      <a class="wordmark" href="index.html">Pratyush Jajodia</a>
+      <nav class="links" aria-label="Main">
+        <a href="index.html#work">Work</a>
+        <a href="index.html#projects">Projects</a>
+        <a href="index.html#writing">Writing</a>
+        <a href="index.html#background">Background</a>
+        <a href="index.html#outside">Outside work</a>
+        <a href="index.html#contact">Contact</a>
+      </nav>
+      <details class="menu">
+        <summary>Menu</summary>
+        <nav aria-label="Main, small screens">
+          <a href="index.html#work">Work</a>
+          <a href="index.html#projects">Projects</a>
+          <a href="index.html#writing">Writing</a>
+          <a href="index.html#background">Background</a>
+          <a href="index.html#outside">Outside work</a>
+          <a href="index.html#contact">Contact</a>
+        </nav>
+      </details>
+    </div>
+  </header>
+
+  <main id="main">
+    <article class="case wrap">
+      <header class="case-head">
+        <a href="index.html#projects">Back to projects</a>
+        <h1>Rimlight</h1>
+        <p class="lede">A Windows app that turns your screen into part of the song, with light, cover art and lyrics that move with the music.</p>
+      </header>
+
+      <dl class="facts">
+        <div><dt>Role</dt><dd>Solo project, built with AI coding tools</dd></div>
+        <div><dt>Timeline</dt><dd>December 2026</dd></div>
+        <div><dt>Stack</dt><dd>JavaScript, Electron, Node.js, PowerShell, C#, WebGL, WebGPU, Web Audio</dd></div>
+        <div><dt>Size</dt><dd>About 9,600 lines of code, 213 automated tests, for Windows 10 and 11</dd></div>
+      </dl>
+
+      <figure class="case-shot">
+        <img src="pictures/web/rimlight-scene.webp" width="1600" height="900" alt="The line And my heart was on fire across a sunset scene, with small drawings of a heart and a flame beside those words">
+        <figcaption>The album scene draws small pictures beside words it knows, such as heart and fire</figcaption>
+      </figure>
+
+      <section class="case-section" id="problem">
+        <h2>The problem</h2>
+        <div class="case-body">
+          <p>Music on a computer is usually a small window you never look at. I wanted the whole screen to take part without getting in the way of work.</p>
+          <p>That meant being accurate, because a word that shows up late feels wrong straight away. It also had to cope with missing lyrics and unplugged monitors, and keep the computer's sound private.</p>
+        </div>
+      </section>
+
+      <section class="case-section" id="built">
+        <h2>What I built</h2>
+        <div class="case-body">
+          <ul>
+            <li><strong>Light that follows the sound:</strong> bass, beats and loudness move the glow around the screen, in colours taken from the album cover</li>
+            <li><strong>Lyrics, word by word:</strong> ten styles, including a scene that reacts to meaning, so "rain" brings rain and "fire" brings embers. It knows about 1,180 words in English, Spanish, Hindi and Punjabi</li>
+            <li><strong>Screen mode:</strong> the edge copies the picture that's playing, like a TV backlight</li>
+            <li><strong>Windows controls:</strong> play and pause, several monitors, shortcuts and keyboard lighting on ASUS TUF laptops</li>
+            <li><strong>Plain settings:</strong> a live preview, six ready-made looks, and no options that don't apply</li>
+          </ul>
+          <figure>
+            <img src="pictures/web/rimlight-stars.webp" width="1344" height="756" loading="lazy" alt="The words And my heart was on fire joined by thin lines like a constellation, over a blurred sunset">
+            <figcaption>The Stars style draws each line as a constellation</figcaption>
+          </figure>
+          <figure>
+            <img src="pictures/web/rimlight-settings.webp" width="1344" height="1081" loading="lazy" alt="Rimlight settings with a laptop preview, four light modes and sliders for brightness, glow and speed">
+            <figcaption>Settings, with a live preview of the light</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section class="case-section" id="how">
+        <h2>How it works</h2>
+        <div class="case-body">
+          <div class="flow">
+            <p class="flow-from"><strong>Main process</strong> keeps the song clock and settings, connected to:</p>
+            <dl>
+              <div><dt>Windows</dt><dd>PowerShell and C# helpers read the current song and measure audio delay</dd></div>
+              <div><dt>Lyrics</dt><dd>Three online sources, tried in order</dd></div>
+              <div><dt>Sound</dt><dd>A hidden worker analyses the audio live and never records it</dd></div>
+              <div><dt>Screen</dt><dd>WebGL layers draw the light and the words</dd></div>
+            </dl>
+          </div>
+          <p>Only song details, such as title and artist, leave the computer, to look up lyrics and covers.</p>
+        </div>
+      </section>
+
+      <section class="case-section" id="decisions">
+        <h2>Hard parts</h2>
+        <div class="case-body">
+          <h3>Lyrics that were early, but only sometimes</h3>
+          <p>On speakers the timing was right. On Bluetooth headphones the words ran about 240 ms ahead, because the headphones play sound late and the browser left that delay out. Rimlight now reads the delay from Windows and waits for it.</p>
+          <h3>Choosing lyrics sources</h3>
+          <p>No single database was complete, so I measured before adding any. A third source raised the number of songs with exact word times from 85 to 109 out of 120. I dropped a looser timing rule after a simulation of 999 songs, because it moved lyrics that were already correct more often.</p>
+          <h3>Settings that survive a crash</h3>
+          <p>Each save replaces the old file in a single step, and a second copy is kept. If the main file is damaged, the app restores the backup and says so.</p>
+        </div>
+      </section>
+
+      <section class="case-section" id="results">
+        <h2>Results</h2>
+        <div class="case-body">
+          <ul>
+            <li>Exact word timing for 109 of 120 popular songs tested</li>
+            <li>Words appeared at most 2.8 ms late in tests, with no more than 0.2% of frames skipped</li>
+            <li>All 213 automated tests pass</li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="case-section" id="learned">
+        <h2>What I learned</h2>
+        <div class="case-body">
+          <p><strong>Find the cause before changing the code.</strong> The timing bug was in the headphones, not the lyrics. Adjusting the lyrics would have broken them for everyone on speakers.</p>
+          <p>Next, I plan to package it as a Windows installer, test it on more computers and add macOS support.</p>
+          <p class="tech">I set the requirements, made the design decisions and did the testing. The code was built with AI coding tools.</p>
+        </div>
+      </section>
+    </article>
+
+    <section class="section wrap contact" id="contact">
+      <h2>Get in touch</h2>
+      <p class="mail"><a href="mailto:pratyushjajodia23@gmail.com">pratyushjajodia23@gmail.com</a></p>
+      <ul>
+        <li><a href="https://www.linkedin.com/in/pratyushjajodia">LinkedIn</a></li>
+        <li><a href="https://github.com/PratyushJajodia">GitHub</a></li>
+        <li><a href="https://medium.com/@pratyushjajodia23">Medium</a></li>
+      </ul>
+    </section>
+  </main>
+</body>
+</html>
